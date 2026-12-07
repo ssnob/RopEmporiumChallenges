@@ -30,7 +30,7 @@ def get_rbx(value):
     # extract 32 bits
     al_val_payload += long((32 << 8) | 0)
 
-    # program adds to rcx, so we need to make offset it first
+    # program adds 0x3ef2 to rcx, so we need to subtract 0x3ef2
     al_val_payload += long(value - 0x3ef2)
     return al_val_payload
 

