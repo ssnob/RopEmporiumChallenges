@@ -3,7 +3,7 @@ import subprocess
 proc = subprocess.Popen(['./write4'], stdin=subprocess.PIPE, stdout=subprocess.PIPE)
 print(proc.stdout.read1().decode())
 
-print(f'sudo gdb ./split --ex \'attach {proc.pid}\' --ex \'b *0x400690\' --ex \'layout asm\' --ex \'layout regs\' --ex \'b *0x400620\'')
+print(f'sudo gdb ./write4 --ex \'attach {proc.pid}\' --ex \'b *0x400690\' --ex \'layout asm\' --ex \'layout regs\' --ex \'b *0x400620\'')
 input("t:")
 
 def long(v):
@@ -39,4 +39,3 @@ status = proc.wait()
 proc.stdin.close()
 
 print(status)
-

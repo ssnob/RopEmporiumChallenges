@@ -3,7 +3,7 @@ import subprocess
 proc = subprocess.Popen(['./callme'], stdin=subprocess.PIPE, stdout=subprocess.PIPE)
 print(proc.stdout.read1().decode())
 
-print(f'sudo gdb ./split --ex \'attach {proc.pid}\' --ex \'b *0x4008f1\' --ex \'layout asm\' --ex \'layout regs\'')
+print(f'sudo gdb ./callme --ex \'attach {proc.pid}\' --ex \'b *0x4008f1\' --ex \'layout asm\' --ex \'layout regs\'')
 input("t:")
 
 def long(v):

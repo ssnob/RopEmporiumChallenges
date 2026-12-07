@@ -3,7 +3,7 @@ import subprocess
 proc = subprocess.Popen(['./badchars'], stdin=subprocess.PIPE, stdout=subprocess.PIPE)
 print(proc.stdout.read1().decode())
 
-print(f'sudo gdb ./split --ex \'attach {proc.pid}\' --ex \'b *0x40069c\' --ex \'layout asm\' --ex \'layout regs\' --ex \'b *0x400634\' --ex \'b *0x400628\'')
+print(f'sudo gdb ./badchars --ex \'attach {proc.pid}\' --ex \'b *0x40069c\' --ex \'layout asm\' --ex \'layout regs\' --ex \'b *0x400634\' --ex \'b *0x400628\'')
 input("t:")
 
 def long(v):

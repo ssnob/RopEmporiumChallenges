@@ -7,7 +7,7 @@ import subprocess
 proc = subprocess.Popen(['./fluff'], stdin=subprocess.PIPE, stdout=subprocess.PIPE)
 print(proc.stdout.read1().decode())
 
-print(f'sudo gdb ./split --ex \'attach {proc.pid}\' --ex \'b *0x40060b\'  --ex \'b *0x400638\' --ex \'layout asm\' --ex \'layout regs\' --ex \'b *0x400634\' --ex \'b *0x400628\' --ex \'handle SIGILL nostop print nopass\'')
+print(f'sudo gdb ./fluff --ex \'attach {proc.pid}\' --ex \'b *0x40060b\'  --ex \'b *0x400638\' --ex \'layout asm\' --ex \'layout regs\' --ex \'b *0x400634\' --ex \'b *0x400628\' --ex \'handle SIGILL nostop print nopass\'')
 input("t:")
 
 def long(v):

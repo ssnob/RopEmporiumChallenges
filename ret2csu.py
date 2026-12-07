@@ -5,7 +5,7 @@ proc = subprocess.Popen(['./ret2csu'], stdin=subprocess.PIPE, stdout=subprocess.
 d = proc.stdout.read1().decode()
 print(d)
 
-print(f'sudo gdb ./split --ex \'attach {proc.pid}\' --ex \'b *0x40064b\'  --ex \'b *0x4006a2\' --ex \'layout asm\' --ex \'layout regs\' --ex \'b *0x400634\' --ex \'b *0x400628\' --ex \'handle SIGILL nostop print nopass\'')
+print(f'sudo gdb ./ret2csu --ex \'attach {proc.pid}\' --ex \'b *0x40064b\'  --ex \'b *0x4006a2\' --ex \'layout asm\' --ex \'layout regs\' --ex \'b *0x400634\' --ex \'b *0x400628\' --ex \'handle SIGILL nostop print nopass\'')
 input("t:")
 
 def long(v):

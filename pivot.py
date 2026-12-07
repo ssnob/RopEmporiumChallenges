@@ -8,7 +8,7 @@ print(d)
 # pull the shellcode address
 shellcode_address = int(d[d.find("pivot:")+7:][:14], 16)
 
-print(f'sudo gdb ./split --ex \'attach {proc.pid}\' --ex \'b *0x4009bd\'  --ex \'b *0x400638\' --ex \'layout asm\' --ex \'layout regs\' --ex \'b *0x400634\' --ex \'b *0x400628\' --ex \'handle SIGILL nostop print nopass\'')
+print(f'sudo gdb ./pivot --ex \'attach {proc.pid}\' --ex \'b *0x4009bd\'  --ex \'b *0x400638\' --ex \'layout asm\' --ex \'layout regs\' --ex \'b *0x400634\' --ex \'b *0x400628\' --ex \'handle SIGILL nostop print nopass\'')
 input("t:")
 
 def long(v):
